@@ -578,6 +578,35 @@ const ClientPage: React.FC<ClientPageProps> = () => {
     }
   };
 
+  const shareButton = (
+    <button
+      className={styles.shareBar}
+      onClick={() => setIsShareModalVisible(true)}
+      aria-label="Share this view"
+    >
+      <span className={styles.shareBarIcon}>📤</span>
+      <span className={styles.shareBarText}>Share This View</span>
+    </button>
+  );
+
+  const shareModal = isShareModalVisible && (
+    <div className={styles.shareModalOverlay} onClick={() => setIsShareModalVisible(false)}>
+      <div className={styles.shareModal} onClick={e => e.stopPropagation()}>
+        <button className={styles.shareModalClose} onClick={() => setIsShareModalVisible(false)} aria-label="Close">✕</button>
+        <h3 className={styles.shareModalTitle}>Share This View</h3>
+        <p className={styles.shareModalSubtitle}>Scan to open on another device</p>
+        <div className={styles.shareModalQr}>
+          <QRCode
+            value={window.location.href}
+            size={160}
+            className={styles.boardQrCode}
+          />
+        </div>
+        <p className={styles.shareModalUrl}>{window.location.href}</p>
+      </div>
+    </div>
+  );
+
   // Show loading or error states
   if (!roomId || !serverUrl) {
     return (
@@ -652,11 +681,15 @@ const ClientPage: React.FC<ClientPageProps> = () => {
             <p>Connected to room. Waiting for game setup.</p>
           </div>
 
+          <div className={styles.previewWithShare}>{shareButton}</div>
+
           {/* Client Settings Section */}
           <ClientSettings />
 
           {/* Client Log Section */}
           <ClientLog logs={logs} onClearLogs={clearLogs} />
+
+          {shareModal}
         </div>
 
         <div className={styles.copyright}>
@@ -826,14 +859,7 @@ const ClientPage: React.FC<ClientPageProps> = () => {
             {calledNumbers.length}/{gameData.totalNumbers} ({gameData.totalNumbers - calledNumbers.length} Left)
           </p>
           </div>
-          <button
-            className={styles.shareBar}
-            onClick={() => setIsShareModalVisible(true)}
-            aria-label="Share this view"
-          >
-            <span className={styles.shareBarIcon}>📤</span>
-            <span className={styles.shareBarText}>Share This View</span>
-          </button>
+          {shareButton}
         </div>
 
         {/* Client Settings Section */}
@@ -842,24 +868,7 @@ const ClientPage: React.FC<ClientPageProps> = () => {
         {/* Client Log Section */}
         <ClientLog logs={logs} onClearLogs={clearLogs} />
 
-        {/* Share Modal */}
-        {isShareModalVisible && (
-          <div className={styles.shareModalOverlay} onClick={() => setIsShareModalVisible(false)}>
-            <div className={styles.shareModal} onClick={e => e.stopPropagation()}>
-              <button className={styles.shareModalClose} onClick={() => setIsShareModalVisible(false)} aria-label="Close">✕</button>
-              <h3 className={styles.shareModalTitle}>Share This View</h3>
-              <p className={styles.shareModalSubtitle}>Scan to open on another device</p>
-              <div className={styles.shareModalQr}>
-                <QRCode
-                  value={window.location.href}
-                  size={160}
-                  className={styles.boardQrCode}
-                />
-              </div>
-              <p className={styles.shareModalUrl}>{window.location.href}</p>
-            </div>
-          </div>
-        )}
+        {shareModal}
 
         {/* Board Preview Modal */}
         {gameData && (
