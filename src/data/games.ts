@@ -447,7 +447,8 @@ function largeX(){
                     (freeSpace: boolean = true, previewMode: boolean = false) => [[[0,0],[0,4],[1,1],[1,3],[2,2],[3,1],[3,3],[4,0],[4,4]]]
                 ],
                 rules: "Must match exact pattern on one board",
-                length: "Average"
+                length: "Average",
+                freeSpace: true
             },
             {
                 boards: [
@@ -456,7 +457,8 @@ function largeX(){
                 ],
                 op: "and",
                 rules: "Must match exact pattern on both boards",
-                length: "Average"
+                length: "Average",
+                freeSpace: true
             },
             {
                 name: "Growing X",
@@ -466,7 +468,8 @@ function largeX(){
                 ],
                 op: "transition",
                 rules: "Get the tiny X on the first board, then get a large X on either board",
-                length: "Average"
+                length: "Average",
+                freeSpace: true
             }
         ]
     }
