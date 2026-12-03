@@ -7,7 +7,7 @@ This repository contains two GitHub Actions workflows to automate CI/CD processe
 **Trigger:** When a Pull Request is created or updated targeting any branch
 
 **What it does:**
-- **Multi-Node Testing:** Tests the application on Node.js 18.x and 20.x
+- **Node Testing:** Tests the application on Node.js 20.x
 - **Dependency Installation:** Uses `npm ci --legacy-peer-deps` for compatibility with TypeScript 5.x
 - **Code Quality Checks:**
   - Linting (if `npm run lint` script exists)
@@ -89,7 +89,7 @@ Both workflows ignore changes to:
 The deploy workflow additionally ignores `.github/**` changes.
 
 ### Node.js Versions
-The PR validation tests against Node.js 18.x and 20.x. Update the matrix in `pr-validation.yml` if you need different versions.
+The PR validation tests against Node.js 20.x. Update the matrix in `pr-validation.yml` if you need different versions.
 
 ### Deployment Target
 Currently configured for GitHub Pages. To deploy elsewhere:
