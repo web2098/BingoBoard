@@ -10,6 +10,7 @@ import ServerInteractionService from '../../serverInteractions/ServerInteraction
 import { generateWelcomeMessage, getSetting, getBoardHighlightColor, getContrastTextColor } from '../../utils/settings';
 import { getVersionRoute, resolveVersionAlias } from '../../config/versions';
 import { switchToNewGame } from '../../utils/telemetry';
+import { CUSTOM_GAMES_UPDATED_EVENT } from '../../utils/customGames';
 
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -852,6 +853,12 @@ const SelectGamePage = () => {
     setGameList(games());
   }, [settingsUpdateTrigger]);
 
+  // Saved games pulled from the server after connecting
+  useEffect(() => {
+    const refresh = () => setGameList(games());
+    window.addEventListener(CUSTOM_GAMES_UPDATED_EVENT, refresh);
+    return () => window.removeEventListener(CUSTOM_GAMES_UPDATED_EVENT, refresh);
+  }, []);
   // Listen for storage changes to detect settings updates
   useEffect(() => {
     const handleStorageChange = (e: StorageEvent) => {
