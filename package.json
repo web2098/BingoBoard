@@ -4,9 +4,10 @@
   "private": true,
   "homepage": "https://web2098.github.io/BingoBoard",
   "dependencies": {
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/jest": "^27.5.2",
     "@types/node": "^16.18.101",
     "@types/react": "^18.3.3",
@@ -14,11 +15,11 @@
     "babel": "^6.23.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.24.1",
+    "react-router-dom": "^7.18.7",
     "react-scripts": "5.0.1",
-    "swiper": "^11.1.4",
+    "swiper": "^14.5.0",
     "typescript": "^4.9.5",
-    "web-vitals": "^2.1.4"
+    "web-vitals": "^6.2.3"
   },
   "scripts": {
     "predeploy": "npm run build",
@@ -58,6 +59,7 @@
       "!src/reportWebVitals.ts"
     ],
     "moduleNameMapper": {
+      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js",
       "^swiper/react$": "<rootDir>/src/__mocks__/swiper/react.js",
       "^swiper/modules$": "<rootDir>/src/__mocks__/swiper/modules.js",
       "^swiper/css$": "identity-obj-proxy",
@@ -70,5 +72,11 @@
     "gh-pages": "^6.1.1",
     "identity-obj-proxy": "^3.0.0",
     "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "node-forge": "^1.4.4",
+    "websocket-driver": "^0.8.3",
+    "serialize-javascript": "^7.1.4",
+    "nth-check": "^2.1.1"
   }
 }
