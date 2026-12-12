@@ -8,6 +8,8 @@
 .form input, .form textarea, .form select { padding: 10px; border: 1px solid #aaa; border-radius: 6px; font: inherit; }
 .form textarea { min-height: 100px; resize: vertical; }
 .form .toggle { flex-direction: row; align-items: center; font-weight: normal; }
+.rotationOptions { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 8px 12px; border: 1px solid #aaa; border-radius: 6px; }
+.rotationOptions legend { font-weight: bold; padding: 0 4px; }
 .patternPanel { display: flex; flex-direction: column; align-items: center; }
 .patternPanel h2 { align-self: flex-start; }
 .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 3px solid #333; width: min(100%, 620px); box-sizing: border-box; }

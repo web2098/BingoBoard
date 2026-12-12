@@ -9,7 +9,7 @@ import {
   getLastCalledNumber,
   setActiveRoomId
 } from '../utils/telemetry';
-import { getCustomGames } from '../utils/customGames';
+import { getCustomGames, syncCustomGamesFromServer } from '../utils/customGames';
 
 interface ServerInteractionState {
   // Connection state
@@ -371,6 +371,8 @@ class ServerInteractionService {
       });
 
       setActiveRoomId(connection.getRoomId(), connection.getRoomToken());
+
+      void syncCustomGamesFromServer(serverUrl, authToken);
 
       return true;
     } catch (error) {
