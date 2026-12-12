@@ -1,3 +1,5 @@
+import { asGameDefinition, getCustomGames } from '../utils/customGames';
+
 // Reusable Fisher-Yates shuffle function for randomizing arrays
 function shuffleArray<T>(array: T[]): T[] {
     // Create a copy to avoid mutating the original array
@@ -261,6 +263,16 @@ function bingo(){
                 rules: 'Must get 5 in a row, column, or diagonal or 4 corners + free space',
                 length: "Fast",
                 freeSpace: true
+            },
+            {
+                name: "Speed Bingo",
+                boards: [
+                    (freeSpace: boolean, previewMode: boolean = false) => generateSingleBoardRotations(freeSpace, true, previewMode)
+                ],
+                rules: 'Must get 5 in a row, column, or diagonal',
+                length: "Fast",
+                dynamicFreeSpace: true,
+                auto: true
             }
         ]
     }
@@ -1755,7 +1767,21 @@ function applyOrder( gameList: any[] )
 
 function games()
 {
-    return applyOrder(gameList());
+    const gamesWithoutRedundantDoubleBoardVariants = gameList().map((game: any) => {
+        // Double Bingo and specialized multi-board games retain their dedicated variants.
+        if (game.name === 'Double Bingo') {
+            return game;
+        }
+
+        return {
+            ...game,
+            variants: game.variants.filter((variant: any) =>
+                !(variant.op === 'and' && /both boards/i.test(variant.rules || ''))
+            )
+        };
+    });
+
+    return applyOrder([...gamesWithoutRedundantDoubleBoardVariants, ...getCustomGames().map(asGameDefinition)]);
 }
 
 export default games;
